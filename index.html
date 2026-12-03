@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Studio G&amp;G crea fotos, reels y videos con IA de calidad cinematográfica para pymes de todo Chile. Tu primera muestra es gratis.">
+<meta name="theme-color" content="#0B0B0C">
+<meta property="og:title" content="Studio G&amp;G">
+<meta property="og:description" content="Fotos, reels y videos con IA de calidad cinematográfica para pymes de todo Chile. Tu primera muestra es gratis.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://studiogg.media/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0C'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-weight='700' font-size='40' text-anchor='middle' fill='%23FF3B30'%3E%26%3C/text%3E%3C/svg%3E">
+<title>Studio G&amp;G · Fotos, reels y videos con IA para pymes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: una sola entrada ruidosa (hero nocturno, luces de ciudad que arman G&G) y después
+   la marca en silencio: papel claro, tinta, una sola tipografía y el rojo solo donde hay que actuar. */
+:root{
+  --night:#0B0B0C;        /* hero y cierre */
+  --paper:#FAFAF8;        /* fondo de marca */
+  --ink:#111111;
+  --red:#FF3B30;          /* el & */
+  --mute:#6E6C66;         /* gris con sesgo cálido */
+  --line:#E3E1DA;
+  --on-night:#F6F2EA;
+  --on-night-mute:#A19D94;
+  --display:"Outfit","Helvetica Neue",Arial,sans-serif;
+  --mono:"DM Mono",ui-monospace,"SF Mono",Menlo,monospace;
+  --gut-l:max(20px, env(safe-area-inset-left, 0px));
+  --gut-r:max(20px, env(safe-area-inset-right, 0px));
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--display);font-weight:300;
+  font-size:1.0625rem;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+img{display:block;max-width:100%}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.wrap{max-width:1120px;margin-inline:auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
+.amp{color:var(--red)}
+.label{font-family:var(--mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;gap:.6em;font:500 1rem/1 var(--display);text-decoration:none;
+  padding:1.05em 1.5em;border-radius:999px;transition:transform .2s ease, background-color .2s ease, color .2s ease}
+.btn svg{width:1.15em;height:1.15em;flex:none}
+.btn-red{background:var(--red);color:var(--night)}
+.btn-red:hover{transform:translateY(-2px);background:#ff5248}
+.btn-ghost{color:var(--on-night);box-shadow:inset 0 0 0 1px rgba(246,242,234,.28)}
+.btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--on-night)}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:var(--night);color:var(--on-night);overflow:hidden;
+  min-height:clamp(600px, 94svh, 940px);display:flex;flex-direction:column}
+.hero .wrap{width:100%}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;pointer-events:none;
+  background:linear-gradient(to top, var(--night) 12%, rgba(11,11,12,0))}
+.nav{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding-block:1.4rem}
+.nav .mark{font-weight:500;letter-spacing:.3em;font-size:.8rem;text-decoration:none}
+.nav ul{display:flex;gap:1.75rem;font-size:.95rem;font-weight:400}
+.nav ul a{text-decoration:none;color:var(--on-night-mute);transition:color .2s}
+.nav ul a:hover{color:var(--on-night)}
+.studio{position:absolute;left:0;right:0;z-index:1;text-align:center;font-weight:500;
+  letter-spacing:.62em;text-indent:.62em;font-size:clamp(.7rem,1.5vw,1rem);opacity:0;top:50%;
+  animation:fade 1s ease 2.3s forwards;pointer-events:none}
+.hero-copy{position:relative;z-index:2;margin-top:auto;padding-block:0 clamp(2rem,6vh,3.75rem);
+  display:grid;grid-template-columns:1fr auto;align-items:end;gap:2rem 3rem}
+.hero-copy > *{min-width:0}
+.hero h1{font-weight:500;font-size:clamp(2.1rem,5.6vw,4.5rem);line-height:1.02;letter-spacing:-.025em;
+  text-wrap:balance;max-width:13em}
+.hero .sub{margin-top:1.1rem;color:var(--on-night-mute);max-width:30em;font-size:clamp(1rem,1.5vw,1.15rem)}
+.hero .actions{display:flex;flex-wrap:wrap;gap:.75rem}
+.rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.rise.d1{animation-delay:.15s}.rise.d2{animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fade{to{opacity:1}}
+
+/* ---------- Secciones claras ---------- */
+section{padding-block:clamp(4.5rem,11vw,8.5rem)}
+.statement p{font-weight:400;font-size:clamp(1.7rem,4.3vw,3.4rem);line-height:1.12;letter-spacing:-.02em;
+  max-width:19em;text-wrap:balance}
+.statement p span{color:var(--mute)}
+.head{display:flex;flex-direction:column;gap:.9rem;margin-bottom:clamp(2rem,5vw,3.5rem)}
+h2{font-weight:500;font-size:clamp(1.9rem,4.4vw,3.25rem);line-height:1.05;letter-spacing:-.022em;text-wrap:balance}
+
+/* Antes / después */
+.ba{padding-top:0}
+.ba-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1rem,3vw,2.5rem);align-items:end}
+.frame{position:relative;overflow:hidden;border-radius:14px;background:var(--line)}
+.frame img{width:100%;height:100%;object-fit:cover}
+.ba .before{aspect-ratio:9/14;max-width:100%}
+.ba .after{aspect-ratio:9/12;max-width:100%}
+.tag{position:absolute;left:.9rem;top:.9rem;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;
+  text-transform:uppercase;padding:.5em .8em;border-radius:999px;background:rgba(11,11,12,.72);color:var(--on-night);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.tag.red{background:var(--red);color:var(--night)}
+.note{margin-top:1.25rem;font-size:.9rem;color:var(--mute);max-width:44em}
+
+/* Galería */
+.work{padding-top:0}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(.6rem,1.4vw,1.1rem)}
+.strip figure{display:flex;flex-direction:column;gap:.7rem}
+.strip .frame{aspect-ratio:9/16;max-width:100%}
+.strip .frame img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.strip figure:hover img{transform:scale(1.05)}
+.strip figcaption{font-size:.95rem;font-weight:400}
+
+/* Cómo trabajamos */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem clamp(1.5rem,4vw,3.5rem);
+  border-top:1px solid var(--ink);padding-top:1.75rem}
+.steps li{display:flex;flex-direction:column;gap:.6rem}
+.steps .n{font-family:var(--mono);font-size:.8rem;color:var(--red);font-weight:500}
+.steps h3{font-weight:500;font-size:1.45rem;letter-spacing:-.01em;line-height:1.15}
+.steps p{color:var(--mute);max-width:24em}
+
+/* Precios */
+.prices-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3rem clamp(2rem,6vw,5rem)}
+.plist h3{font-family:var(--mono);font-weight:400;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--mute);padding-bottom:.9rem;border-bottom:1px solid var(--ink)}
+.plist li{display:flex;justify-content:space-between;align-items:baseline;gap:1.25rem;
+  padding-block:1.15rem;border-bottom:1px solid var(--line)}
+.plist .what{min-width:0}
+.plist .name{font-weight:500;font-size:1.2rem;line-height:1.2;display:block}
+.plist .desc{color:var(--mute);font-size:.95rem;display:block;margin-top:.2rem}
+.plist .price{font-weight:500;font-size:1.2rem;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:right}
+.plist .price small{font-family:var(--mono);font-weight:400;font-size:.7rem;color:var(--mute);letter-spacing:.04em;display:block}
+.prices .note{margin-top:1.75rem}
+
+/* Cierre */
+.cta{background:var(--night);color:var(--on-night);padding-block:clamp(5rem,13vw,9.5rem)}
+.cta h2{font-size:clamp(2.6rem,9vw,7rem);line-height:.96;letter-spacing:-.035em;max-width:9em}
+.cta p{margin-top:1.5rem;color:var(--on-night-mute);max-width:32em;font-size:1.1rem}
+.cta .actions{margin-top:2.25rem;display:flex;flex-wrap:wrap;gap:.75rem}
+footer{background:var(--night);color:var(--on-night-mute);font-size:.95rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem 2.5rem;
+  padding-block:1.75rem 2.25rem;border-top:1px solid rgba(246,242,234,.14)}
+footer ul{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem}
+footer a{text-decoration:none;color:var(--on-night)}
+footer a:hover{color:var(--red)}
+
+@media (max-width:820px){
+  .nav ul li.hide-s{display:none}
+  .hero-copy{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .prices-grid{grid-template-columns:1fr}
+  .ba-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:end}
+  .strip{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;
+    margin-left:calc(-1 * var(--gut-l));margin-right:calc(-1 * var(--gut-r));
+    padding-left:var(--gut-l);padding-right:var(--gut-r);scroll-padding-left:var(--gut-l)}
+  .strip::-webkit-scrollbar{display:none}
+  .strip figure{flex:0 0 68%;scroll-snap-align:start}
+}
+@media (max-width:480px){
+  .plist li{flex-direction:column;gap:.4rem}
+  .plist .price{text-align:left}
+  .plist .price small{display:inline;margin-left:.5em}
+  .btn{padding:1em 1.25em}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rise,.studio{animation:none;opacity:1}
+  .btn,.strip .frame img{transition:none}
+}
+
+/* ---------- v2: movimiento al bajar ---------- */
+.statement .w{transition:opacity .35s ease}
+.js .statement .w{opacity:.16}
+.js .statement .w.on{opacity:1}
+.js [data-rise]{opacity:0;transform:translateY(38px);
+  transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--i,0)*90ms)}
+.js [data-rise].in{opacity:1;transform:none}
+.js [data-reveal] .frame{clip-path:inset(100% 0 0 0);transition:clip-path 1.2s cubic-bezier(.2,.7,.2,1)}
+.js [data-reveal].in .frame{clip-path:inset(0 0 0 0)}
+.js .strip figure:nth-child(2) .frame{transition-delay:.1s}
+.js .strip figure:nth-child(3) .frame{transition-delay:.2s}
+.js .strip figure:nth-child(4) .frame{transition-delay:.3s}
+.js .strip .frame img{transform:scale(1.16) translateY(calc(var(--gp,0)*5%))}
+
+.ba-cap,.ba-end{display:none}
+.ba.live{padding:0;height:320svh}
+.ba.live .ba-pin{position:sticky;top:0;height:100svh;overflow:hidden;max-width:none;padding:0}
+.ba.live .head{position:absolute;z-index:1;margin:0;left:var(--gut-l);right:var(--gut-r);top:clamp(3.25rem,9vh,5.5rem)}
+.ba.live h2 .to{display:none}
+.ba.live h2::after{content:"\2026"}
+.ba.live .ba-grid{display:block}
+.ba.live figure.frame{position:absolute;margin:0;aspect-ratio:auto;max-width:none;z-index:2;will-change:transform,clip-path}
+.ba.live .frame img{will-change:transform}
+.ba.live .tag{display:none}
+.ba.live .ba-cap{display:block;position:absolute;z-index:1;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--mute);text-align:center}
+.ba.live .ba-cap span{position:absolute;left:0;right:0;top:0;transition:opacity .4s}
+.ba.live .ba-cap .c2{opacity:0;color:var(--red)}
+.ba.live .ba-cap.two .c1{opacity:0}
+.ba.live .ba-cap.two .c2{opacity:1}
+.ba.live .ba-end{display:flex;position:absolute;inset:0;z-index:3;align-items:center;justify-content:center;color:#fff;
+  font-weight:500;font-size:clamp(3.75rem,15vw,12rem);letter-spacing:-.045em;line-height:1;opacity:0;pointer-events:none;
+  text-shadow:0 4px 60px rgba(40,10,0,.55)}
+
+.marquee{overflow:hidden;padding-bottom:clamp(1rem,3vw,2rem)}
+.marquee .track{display:inline-block;white-space:nowrap;font-weight:500;font-size:clamp(3.5rem,12vw,10rem);line-height:1.05;
+  letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1px var(--ink);will-change:transform}
+
+.cta{position:relative;overflow:hidden}
+.cta .wrap{position:relative}
+.cta .label{color:var(--red);display:block;margin-bottom:1.5rem}
+.cta h2{font-size:clamp(2.3rem,6.6vw,5.25rem);line-height:1;letter-spacing:-.03em;max-width:13em}
+.cta p{max-width:34em;color:#CFCAC0}
+.cta .actions{align-items:center;gap:.75rem 1.5rem}
+.cta .phone{font-family:var(--mono);font-size:.9rem;color:var(--on-night-mute)}
+.cta-bg{position:absolute;inset:0}
+.cta-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 62%;opacity:.62;transform:scale(var(--z,1.12));will-change:transform}
+.cta-bg::after{content:"";position:absolute;inset:0;
+  background:linear-gradient(to bottom,var(--night) 0%,rgba(11,11,12,.35) 38%,rgba(11,11,12,.55) 70%,var(--night) 100%),
+             linear-gradient(to right,rgba(11,11,12,.8),rgba(11,11,12,0) 75%)}
+
+@media (min-width:821px){
+  .ba.live .head{top:50%;transform:translateY(-50%);right:auto;max-width:36vw;left:max(var(--gut-l), calc((100vw - 1080px) / 2))}
+  .ba.live h2{font-size:clamp(2.5rem,5.2vw,4.75rem)}
+  .js .strip{padding-block:50px 70px}
+  .js .strip figure{will-change:transform}
+  .js .strip figure:nth-child(1){transform:translateY(calc(var(--gp,0)*50px))}
+  .js .strip figure:nth-child(2){transform:translateY(calc(var(--gp,0)*-80px))}
+  .js .strip figure:nth-child(3){transform:translateY(calc(var(--gp,0)*70px))}
+  .js .strip figure:nth-child(4){transform:translateY(calc(var(--gp,0)*-110px))}
+}
+</style>
+
+</head>
+<body>
+<header class="hero" id="inicio">
+  <canvas aria-hidden="true"></canvas>
+  <div class="studio" aria-hidden="true">STUDIO</div>
+  <nav class="nav wrap" aria-label="Principal">
+    <a class="mark" href="#inicio" aria-label="Studio G&amp;G, inicio">STUDIO G<span class="amp">&amp;</span>G</a>
+    <ul>
+      <li class="hide-s"><a href="#como">Cómo trabajamos</a></li>
+      <li class="hide-s"><a href="#precios">Precios</a></li>
+      <li><a href="https://www.instagram.com/studio.g_g/" target="_blank" rel="noopener">Instagram</a></li>
+    </ul>
+  </nav>
+  <div class="hero-copy wrap">
+    <div>
+      <h1 class="rise">Tu negocio, con calidad cinematográfica.</h1>
+      <p class="sub rise d1">Fotos, reels y videos creados con IA para pymes de todo Chile.</p>
+    </div>
+    <div class="actions rise d2">
+      <a class="btn btn-red" href="https://wa.me/56991636710?text=Hola%2C%20quiero%20mi%20muestra%20gratis" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.700 6.700 0 0 1-3.300-2.900c-.3-.4.2-.4.7-1.300a.5.5 0 0 0 0-.4l-.8-1.800c-.2-.5-.4-.4-.6-.4h-.5a.9.9 0 0 0-.7.3 2.800 2.800 0 0 0-.9 2.100 4.900 4.900 0 0 0 1 2.600 11.200 11.200 0 0 0 4.300 3.800c1.600.7 2.200.7 3 .6a2.600 2.600 0 0 0 1.700-1.200 2.100 2.100 0 0 0 .100-1.200c0-.100-.200-.200-.400-.300Z"/></svg>
+        Pide tu muestra gratis
+      </a>
+      <a class="btn btn-ghost" href="#precios">Ver precios</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="statement">
+    <div class="wrap">
+      <p>Sin rodajes. Sin cerrar tu local. Nos mandas las fotos que ya tienes en tu celular y recibes piezas listas para publicar.</p>
+    </div>
+  </section>
+
+  <!--IMG-->
+  <section class="ba" id="antes-despues">
+    <div class="ba-pin wrap">
+      <div class="head">
+        <span class="label">Antes y después</span>
+        <h2>De tu celular <span class="to">al cine.</span></h2>
+      </div>
+      <div class="ba-grid">
+        <figure class="frame before">
+          <img src="img/antes.jpg" alt="Una mano sostiene un celular con una foto casera de una torta de frutilla, tomada con luz de tubo en una pastelería de barrio." width="900" height="1592">
+          <span class="tag">Tu foto</span>
+        </figure>
+        <figure class="frame after">
+          <img src="img/despues.jpg" alt="La misma torta convertida en un paisaje de crema con una frutilla gigante cayendo y salpicando, bajo luz dorada." width="900" height="1592">
+          <span class="tag red">Tu reel</span>
+        </figure>
+      </div>
+      <div class="ba-cap" aria-hidden="true"><span class="c1">Tu foto, tal como llega</span><span class="c2">La misma torta, en tu reel</span></div>
+      <div class="ba-end" aria-hidden="true">al cine.</div>
+    </div>
+  </section>
+
+  <section class="work" id="trabajo">
+    <div class="wrap">
+      <div class="head" data-rise>
+        <span class="label">Lo que podemos crear</span>
+        <h2>Una escena para cada negocio.</h2>
+      </div>
+      <div class="strip">
+        <figure data-reveal><div class="frame"><img src="img/edificio.jpg" alt="Edificio con terraza en Santiago visto desde el aire, entre nubes, con la cordillera al atardecer." loading="lazy" width="900" height="1592"></div><figcaption>Propiedades, desde afuera</figcaption></figure>
+        <figure data-reveal><div class="frame"><img src="img/interior.jpg" alt="Living iluminado con luz dorada, terraza abierta y la cordillera al fondo." loading="lazy" width="900" height="1592"></div><figcaption>Propiedades, por dentro</figcaption></figure>
+        <figure data-reveal><div class="frame"><img src="img/barrio.jpg" alt="Calle de barrio de noche con un almacén abierto, guirnaldas de luces y vecinos comprando." loading="lazy" width="900" height="1592"></div><figcaption>Comercio de barrio</figcaption></figure>
+        <figure data-reveal><div class="frame"><img src="img/marca.jpg" alt="Santiago de noche desde el aire, con las luces de la ciudad formando G&amp;G." loading="lazy" width="900" height="1592"></div><figcaption>Tu marca</figcaption></figure>
+      </div>
+      <p class="note">Escenas de demostración creadas por Studio G&amp;G con negocios ficticios.</p>
+    </div>
+  </section>
+  <!--/IMG-->
+
+  <div class="marquee" aria-hidden="true"><div class="track">Reels · Fotos · Videos · Recorridos virtuales · Reels · Fotos · Videos · Recorridos virtuales · Reels · Fotos · Videos · Recorridos virtuales · </div></div>
+
+  <section id="como">
+    <div class="wrap">
+      <div class="head" data-rise>
+        <span class="label">Cómo trabajamos</span>
+        <h2>Tres pasos, todo por WhatsApp.</h2>
+      </div>
+      <ol class="steps">
+        <li data-rise style="--i:0"><span class="n">1</span><h3>Nos mandas tus fotos</h3><p>Sirven las que ya tienes en el celular: tu local, tus productos, tu propiedad.</p></li>
+        <li data-rise style="--i:1"><span class="n">2</span><h3>Apruebas el guion</h3><p>Te contamos la idea por escrito antes de crear nada. Si no te convence, la cambiamos.</p></li>
+        <li data-rise style="--i:2"><span class="n">3</span><h3>Recibes y publicas</h3><p>Tus fotos y reels llegan en formato vertical, listos para Instagram, TikTok y WhatsApp.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="prices" id="precios" style="padding-top:0">
+    <div class="wrap">
+      <div class="head" data-rise>
+        <span class="label">Precios</span>
+        <h2>Calidad de cine, precio de pyme.</h2>
+      </div>
+      <div class="prices-grid">
+        <div class="plist">
+          <h3>Gastronomía y pymes</h3>
+          <ul>
+            <li data-rise><span class="what"><span class="name">Reel WOW</span><span class="desc">Un reel con efecto para detener el scroll.</span></span><span class="price">$69.990<small>+ IVA</small></span></li>
+            <li data-rise><span class="what"><span class="name">Pack lanzamiento</span><span class="desc">10 fotos y 2 reels.</span></span><span class="price">$149.990<small>+ IVA</small></span></li>
+            <li data-rise><span class="what"><span class="name">Plan Inicio</span><span class="desc">12 imágenes y 3 reels cada mes.</span></span><span class="price">$249.990<small>+ IVA / mes</small></span></li>
+            <li data-rise><span class="what"><span class="name">Plan Crecimiento</span><span class="desc">20 imágenes, 6 reels y calendario de publicaciones cada mes.</span></span><span class="price">$449.990<small>+ IVA / mes</small></span></li>
+          </ul>
+        </div>
+        <div class="plist">
+          <h3>Propiedades</h3>
+          <ul>
+            <li data-rise><span class="what"><span class="name">Recorrido virtual</span><span class="desc">Video de 40 segundos hecho con las fotos que ya tienes de la propiedad.</span></span><span class="price">$99.990<small>+ IVA</small></span></li>
+            <li data-rise><span class="what"><span class="name">Recorrido para propiedades de alto valor</span><span class="desc">El mismo recorrido, con más detalle y terminaciones.</span></span><span class="price">$149.990<small>+ IVA</small></span></li>
+            <li data-rise><span class="what"><span class="name">Pack 5 propiedades</span><span class="desc">Cinco recorridos virtuales.</span></span><span class="price">$399.990<small>+ IVA</small></span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Valores en pesos chilenos. La primera muestra es gratis en ambos rubros.</p>
+    </div>
+  </section>
+</main>
+
+<section class="cta" id="muestra">
+  <!--IMG--><div class="cta-bg" aria-hidden="true"><img src="img/santiago.jpg" alt="" loading="lazy" width="1080" height="1910"></div><!--/IMG-->
+  <div class="wrap">
+    <span class="label" data-rise>La primera muestra es gratis</span>
+    <h2 data-rise style="--i:1">Cuéntanos de tu negocio. La primera muestra va por nuestra cuenta<span class="amp">.</span></h2>
+    <p data-rise style="--i:2">Somos Gio y Gia. Armamos Studio G&amp;G porque nos encanta ver a un negocio de barrio verse como una gran marca. Mándanos un par de fotos por WhatsApp y te preparamos una muestra, sin costo y sin compromiso. Te respondemos nosotros mismos.</p>
+    <div class="actions" data-rise style="--i:3">
+      <a class="btn btn-red" href="https://wa.me/56991636710?text=Hola%20Gio%20y%20Gia%2C%20quiero%20mi%20muestra%20gratis" target="_blank" rel="noopener">Hablemos por WhatsApp</a>
+      <span class="phone">+56 9 9163 6710</span>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <span>Studio G<span class="amp">&amp;</span>G · Hecho con cariño por Gio y Gia, desde Santiago para todo Chile.</span>
+    <ul>
+      <li><a href="https://www.instagram.com/studio.g_g/" target="_blank" rel="noopener">@studio.g_g</a></li>
+      <li><a href="mailto:gio@studiogg.media">gio@studiogg.media</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var hero=document.querySelector('.hero'), cv=hero.querySelector('canvas'), ctx=cv.getContext('2d');
+  var studio=hero.querySelector('.studio'), copy=hero.querySelector('.hero-copy'), nav=hero.querySelector('.nav');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W=0,H=0,dpr=1,parts=[],amb=[],raf=0,start=0,last=0,onScreen=true,first=true;
+  var ptr={x:-9999,y:-9999};
+  function font(s){return '600 '+s+'px Outfit, "Helvetica Neue", Arial, sans-serif'}
+
+  function build(){
+    W=hero.clientWidth; H=hero.clientHeight; dpr=Math.min(window.devicePixelRatio||1,2);
+    cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr);
+    var top=nav.offsetHeight, bottom=copy.offsetTop, room=bottom-top;
+    var o=document.createElement('canvas'), c=o.getContext('2d');
+    c.font=font(200); var w0=c.measureText('G&G').width;
+    var tw=Math.min(W*0.86, 900, room*1.9), fs=200*tw/w0;
+    o.width=Math.ceil(tw+40); o.height=Math.ceil(fs*1.25);
+    c.font=font(fs); c.fillStyle='#fff'; c.textBaseline='alphabetic';
+    var x1=20+c.measureText('G').width, x2=20+c.measureText('G&').width;
+    c.fillText('G&G',20,fs);
+    var d=c.getImageData(0,0,o.width,o.height).data, gap=Math.max(3,Math.round(tw/200)), pts=[];
+    /* el & es la isla de pixeles que contiene la columna central entre las dos G */
+    var ow=o.width, oh=o.height, mark=new Uint8Array(ow*oh), st=[], mx=Math.round((x1+x2)/2);
+    for(var sy=0;sy<oh;sy++){var si=sy*ow+mx; if(d[si*4+3]>128&&!mark[si]){mark[si]=1;st.push(si);}}
+    while(st.length){var ci=st.pop(), cx=ci%ow, nb=[ci-ow,ci+ow,cx>0?ci-1:-1,cx<ow-1?ci+1:-1];
+      for(var b=0;b<4;b++){var ni=nb[b]; if(ni>=0&&ni<ow*oh&&!mark[ni]&&d[ni*4+3]>128){mark[ni]=1;st.push(ni);}}}
+    var minY=1e9,maxY=-1e9,minX=1e9,maxX=-1e9;
+    for(var y=0;y<o.height;y+=gap){for(var x=0;x<o.width;x+=gap){
+      if(d[(y*o.width+x)*4+3]>128){pts.push([x,y,mark[y*o.width+x]===1]);
+        if(y<minY)minY=y;if(y>maxY)maxY=y;if(x<minX)minX=x;if(x>maxX)maxX=x;}
+    }}
+    var lh=maxY-minY, labelH=fs*0.2;
+    var ox=(W-(maxX-minX))/2-minX, oy=top+(room-lh-labelH)/2-minY;
+    studio.style.top=(oy+maxY+fs*0.09)+'px';
+    var old=parts; parts=[];
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i], q=old[i];
+      parts.push({tx:p[0]+ox+(Math.random()-.5)*gap*.5, ty:p[1]+oy+(Math.random()-.5)*gap*.5, red:p[2],
+        x:q&&!first?q.x:Math.random()*W, y:q&&!first?q.y:Math.random()*H, vx:0, vy:0,
+        s:(gap*0.5)*(0.75+Math.random()*0.7), a:0.7+Math.random()*0.3,
+        sx:(p[0]+ox-W/2)*(1.2+Math.random()*2.6)+(Math.random()-.5)*W*.5, sy:(p[1]+oy-H*.35)*(1.5+Math.random()*3)+(Math.random()-.5)*H*.7, delay:first?0.7+Math.random()*0.9:0, ph:Math.random()*6.28});
+    }
+    amb=[]; var n=Math.round(W*H/5200);
+    for(var j=0;j<n;j++){amb.push({x:Math.random()*W,y:Math.random()*H,s:0.6+Math.random()*1.3,a:0.08+Math.random()*0.3,ph:Math.random()*6.28,warm:Math.random()<0.75});}
+    if(reduce){for(var k=0;k<parts.length;k++){parts[k].x=parts[k].tx;parts[k].y=parts[k].ty;} draw(0,1);}
+    first=false;
+  }
+
+  function draw(t,k){
+    ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+    ctx.globalCompositeOperation='lighter';
+    var i,p,SC=window.__ggsc||0;
+    for(i=0;i<amb.length;i++){p=amb[i];
+      ctx.globalAlpha=p.a*(0.6+0.4*Math.sin(t*1.3+p.ph));
+      ctx.fillStyle=p.warm?'#FFD9A0':'#DCE6FF'; ctx.fillRect(p.x,p.y,p.s,p.s);}
+    for(i=0;i<parts.length;i++){p=parts[i];
+      if(t>p.delay&&k){
+        var dx=p.tx+p.sx*SC-p.x, dy=p.ty+p.sy*SC-p.y;
+        p.vx+=dx*0.045*k; p.vy+=dy*0.045*k;
+        var px=p.x-ptr.x, py=p.y-ptr.y, dd=px*px+py*py;
+        if(dd<12000){var f=(1-dd/12000)*2.2*k/(Math.sqrt(dd)+1); p.vx+=px*f; p.vy+=py*f;}
+        var damp=Math.pow(0.84,k); p.vx*=damp; p.vy*=damp; p.x+=p.vx*k; p.y+=p.vy*k;
+      }
+      var lit=t>p.delay?1:0.45;
+      ctx.globalAlpha=p.a*lit*(0.82+0.18*Math.sin(t*2+p.ph));
+      var isRed=p.red&&lit===1&&Math.abs(p.tx-p.x)+Math.abs(p.ty-p.y)<90;
+      ctx.fillStyle=isRed?'#FF3B30':'#FFF1DC';
+      ctx.fillRect(p.x-p.s/2,p.y-p.s/2,p.s,p.s);
+      if(isRed){ctx.globalAlpha*=0.16; ctx.fillRect(p.x-p.s*1.6,p.y-p.s*1.6,p.s*3.2,p.s*3.2);}
+    }
+    ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
+  }
+
+  function frame(now){
+    raf=0; if(!start){start=now;last=now;}
+    var t=(now-start)/1000, k=Math.min((now-last)/16.67,3); last=now;
+    draw(t,k);
+    if(onScreen&&!document.hidden) raf=requestAnimationFrame(frame);
+  }
+  function play(){ if(!reduce&&!raf&&onScreen&&!document.hidden){last=performance.now(); raf=requestAnimationFrame(frame);} }
+
+  function init(){ build(); play(); }
+  var booted=false; function boot(){ if(booted)return; booted=true; init(); }
+  if(document.fonts&&document.fonts.load){document.fonts.load('600 100px Outfit').then(boot,boot); setTimeout(boot,1800);} else boot();
+
+  var rt; window.addEventListener('resize',function(){clearTimeout(rt); rt=setTimeout(function(){ if(booted&&hero.clientWidth!==W){build(); play();} },180);});
+  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect(); ptr.x=e.clientX-r.left; ptr.y=e.clientY-r.top;});
+  hero.addEventListener('pointerleave',function(){ptr.x=ptr.y=-9999;});
+  if('IntersectionObserver' in window){new IntersectionObserver(function(en){onScreen=en[0].isIntersecting; play();}).observe(hero);}
+  document.addEventListener('visibilitychange',play);
+})();
+</script>
+
+<script>
+(function(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var root=document.documentElement, $=function(q){return document.querySelector(q)};
+  function clamp(v,a,b){return v<a?a:v>b?b:v}
+  function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+  root.classList.add('js');
+
+  /* aparecer al entrar */
+  var els=document.querySelectorAll('[data-rise],[data-reveal]');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+    els.forEach(function(e){io.observe(e)});
+  } else els.forEach(function(e){e.classList.add('in')});
+
+  /* frase que se enciende palabra por palabra */
+  var st=$('.statement p'), words=[];
+  if(st){st.innerHTML=st.textContent.trim().split(/\s+/).map(function(w){return '<span class="w">'+w+'</span>'}).join(' '); words=st.querySelectorAll('.w');}
+
+  var hero=$('.hero'), copy=$('.hero-copy'), studio=$('.studio');
+  var ba=$('.ba'), pin, head, before, after, aimg, cap, end, F={};
+  if(ba){pin=ba.querySelector('.ba-pin'); head=ba.querySelector('.head'); before=ba.querySelector('.before'); after=ba.querySelector('.after');
+    aimg=after.querySelector('img'); cap=ba.querySelector('.ba-cap'); end=ba.querySelector('.ba-end'); ba.classList.add('live');}
+  var track=$('.marquee .track'), strip=$('.strip'), cta=$('.cta'), ctaBg=$('.cta-bg img');
+
+  function layout(){
+    if(!ba) return;
+    var vw=pin.clientWidth, vh=pin.clientHeight, fw, fh, cx, cy;
+    if(vw>820){fh=Math.min(vh*.76,740); fw=fh*9/16; cx=vw*.66; cy=vh/2;}
+    else{var hb=head.offsetTop+head.offsetHeight; fh=Math.min(vh-hb-74,(vw-56)*16/9); fw=fh*9/16; cx=vw/2; cy=hb+22+fh/2;}
+    [before,after].forEach(function(f){f.style.left=(cx-fw/2)+'px'; f.style.top=(cy-fh/2)+'px'; f.style.width=fw+'px'; f.style.height=fh+'px';});
+    cap.style.left=(cx-fw/2-40)+'px'; cap.style.width=(fw+80)+'px'; cap.style.top=(cy+fh/2+14)+'px';
+    F={S:Math.max(vw/fw,vh/fh)*1.03, dx:vw/2-cx, dy:vh/2-cy, vh:vh};
+  }
+
+  function update(){
+    var vh=window.innerHeight, y=window.pageYOffset, r, p;
+    /* hero: las luces vuelven a la ciudad */
+    var hh=hero.offsetHeight, sc=clamp(y/(hh*.75),0,1);
+    window.__ggsc=sc*sc;
+    if(y<hh){copy.style.transform='translateY('+(y*.28)+'px)'; copy.style.opacity=1-sc*1.25; studio.style.visibility=sc>.08?'hidden':'';}
+    /* frase */
+    if(words.length){r=st.getBoundingClientRect(); p=clamp((vh*.82-r.top)/(r.height+vh*.32),0,1); var n=Math.round(p*words.length);
+      for(var i=0;i<words.length;i++){var on=i<n; if(words[i]._on!==on){words[i]._on=on; words[i].classList.toggle('on',on);}}}
+    /* de tu celular al cine */
+    if(ba){r=ba.getBoundingClientRect(); p=clamp(-r.top/(r.height-F.vh),0,1);
+      var a=ease(clamp((p-.06)/.4,0,1)), b=ease(clamp((p-.52)/.36,0,1)), k=1-a;
+      after.style.opacity=clamp(p/.05,0,1);
+      after.style.clipPath='inset('+(22.5*k)+'% '+(28.5*k)+'% '+(21.8*k)+'% '+(26*k)+'% round '+(14*(1-b))+'px)';
+      var tr='translate('+(F.dx*b)+'px,'+(F.dy*b)+'px) scale('+(1+(F.S-1)*b)+')';
+      after.style.transform=tr; before.style.transform=tr;
+      aimg.style.transform='scale('+(1.32-.32*a)+')';
+      cap.classList.toggle('two',a>.6); cap.style.opacity=1-b*3; head.style.opacity=1-b*2.5;
+      end.style.opacity=clamp((p-.8)/.12,0,1); end.style.transform='scale('+(1.25-.25*clamp((p-.8)/.2,0,1))+')';
+    }
+    if(track){r=track.parentNode.getBoundingClientRect(); p=clamp((vh-r.top)/(vh+r.height),0,1); track.style.transform='translateX('+(-p*38)+'%)';}
+    if(strip){r=strip.getBoundingClientRect(); strip.style.setProperty('--gp',clamp(((r.top+r.height/2)-vh/2)/vh,-1,1).toFixed(3));}
+    if(ctaBg){r=cta.getBoundingClientRect(); p=clamp((vh-r.top)/(vh+r.height),0,1); ctaBg.style.setProperty('--z',(1.3-.25*p).toFixed(3));}
+  }
+  var tick=false;
+  function req(){ if(!tick){tick=true; requestAnimationFrame(function(){tick=false; update();});} }
+  layout(); update();
+  window.addEventListener('scroll',req,{passive:true});
+  var rt; window.addEventListener('resize',function(){clearTimeout(rt); rt=setTimeout(function(){layout(); update();},150);});
+  window.addEventListener('load',function(){layout(); update();});
+})();
+</script>
+</body>
+</html>
