@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recorrido virtual de propiedades · Studio G&amp;G</title>
+<meta name="description" content="Muestra de recorrido virtual en video, hecho con fotos reales de una propiedad.">
+<meta name="theme-color" content="#0B0B0C">
+<meta property="og:title" content="Recorrido virtual de propiedades · Studio G&amp;G">
+<meta property="og:description" content="Muestra de recorrido virtual en video, hecho con fotos reales de una propiedad.">
+<meta property="og:type" content="video.other">
+<meta property="og:url" content="https://studiogg.media/propiedades/">
+<meta property="og:image" content="https://studiogg.media/video/propiedades.jpg">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="1280">
+<meta property="og:video" content="https://studiogg.media/video/propiedades.mp4">
+<meta property="og:video:type" content="video/mp4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0C'/%3E%3Ctext x='32' y='45' font-family='Arial,sans-serif' font-weight='700' font-size='40' text-anchor='middle' fill='%23FF3B30'%3E%26%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap">
+<style>
+:root{--night:#0B0B0C;--red:#FF3B30;--on:#F6F2EA;--mute:#A19D94;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--on);font-family:"Outfit","Helvetica Neue",Arial,sans-serif;font-weight:300;line-height:1.5;-webkit-font-smoothing:antialiased}
+main{max-width:980px;margin:0 auto;padding:1.25rem max(20px,env(safe-area-inset-right,0px)) 3rem max(20px,env(safe-area-inset-left,0px));display:grid;gap:1.5rem 3.5rem;grid-template-columns:minmax(0,340px) minmax(0,1fr);align-items:center;min-height:100svh}
+header{grid-column:1 / -1;align-self:start}
+.mark{font-weight:500;letter-spacing:.3em;font-size:.8rem;text-decoration:none;color:var(--on)}
+.amp{color:var(--red)}
+.frame{aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#000;max-width:100%}
+video{display:block;width:100%;height:100%;object-fit:cover}
+h1{font-weight:500;font-size:clamp(2rem,5vw,3.4rem);line-height:1.03;letter-spacing:-.025em;margin:0 0 1rem;text-wrap:balance}
+p{margin:0 0 1rem;color:#CFCAC0;max-width:30em;font-size:1.08rem}
+.real{color:var(--on);font-weight:400;border-left:3px solid var(--red);padding-left:.9rem}
+.btn{display:inline-flex;margin-top:.75rem;font-weight:500;text-decoration:none;padding:1.05em 1.5em;border-radius:999px;background:var(--red);color:var(--night)}
+.more{display:block;margin-top:1.25rem;color:var(--mute);font-size:.95rem;text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media (max-width:720px){main{grid-template-columns:1fr;gap:1.25rem}.frame{max-width:340px;width:100%;margin-inline:auto}}
+</style>
+</head>
+<body>
+<main>
+  <header><a class="mark" href="../">STUDIO G<span class="amp">&amp;</span>G</a></header>
+  <div class="frame"><video controls playsinline preload="metadata" poster="../video/propiedades.jpg" src="../video/propiedades.mp4"></video></div>
+  <div>
+    <h1>Tu propiedad, como nunca la habían visto.</h1>
+    <p class="real">Este recorrido está hecho con fotos reales de una propiedad. Lo que se ve en el video es lo que existe: no inventamos espacios ni terminaciones.</p>
+    <p>Nos mandas las fotos que ya tienes de tu propiedad y te entregamos un recorrido virtual de 40 segundos listo para publicar, con tu marca. Desde $99.990 + IVA.</p>
+    <a class="btn" href="https://wa.me/56991636710?text=Hola%20Gio%20y%20Gia%2C%20vi%20la%20muestra%20y%20quiero%20saber%20m%C3%A1s" target="_blank" rel="noopener">Hablemos por WhatsApp</a>
+    <a class="more" href="../#precios">Ver precios y cómo trabajamos</a>
+  </div>
+</main>
+</body>
+</html>

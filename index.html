@@ -239,6 +239,29 @@ footer a:hover{color:var(--red)}
   .js .strip figure:nth-child(3){transform:translateY(calc(var(--gp,0)*70px))}
   .js .strip figure:nth-child(4){transform:translateY(calc(var(--gp,0)*-110px))}
 }
+
+/* ---------- Muestras en video ---------- */
+.reels-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(1rem,3vw,2.5rem);align-items:start}
+.reels-grid .head{margin:0;align-self:center}
+.reels-intro{color:var(--mute);max-width:22em}
+.reel{display:flex;flex-direction:column;gap:.9rem;scroll-margin-top:1.5rem}
+.reel .frame{aspect-ratio:9/16;max-width:100%;background:var(--night)}
+.reel video{display:block;width:100%;height:100%;object-fit:cover;background:var(--night)}
+.reel figcaption{display:flex;flex-direction:column;gap:.2rem}
+.reel figcaption strong{font-weight:500;font-size:1.2rem}
+.reel figcaption span{color:var(--mute);font-size:.95rem}
+.reel figcaption a{font-size:.9rem;margin-top:.35rem;text-underline-offset:3px}
+.reel figcaption a:hover{color:var(--red)}
+.js .reel .frame{transition-delay:0s}
+.js .reel:last-child .frame{transition-delay:.12s}
+@media (max-width:820px){
+  .reels-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reels-grid .head{grid-column:1 / -1}
+}
+@media (max-width:520px){
+  .reels-grid{grid-template-columns:1fr}
+  .reel{max-width:340px;width:100%;margin-inline:auto}
+}
 </style>
 
 </head>
@@ -298,19 +321,21 @@ footer a:hover{color:var(--red)}
     </div>
   </section>
 
-  <section class="work" id="trabajo">
-    <div class="wrap">
+  <section class="work" id="muestras">
+    <div class="wrap reels-grid">
       <div class="head" data-rise>
-        <span class="label">Lo que podemos crear</span>
-        <h2>Una escena para cada negocio.</h2>
+        <span class="label">Muestras</span>
+        <h2>Míralo en movimiento.</h2>
+        <p class="reels-intro">Dos ejemplos de 15 segundos. Toca cualquiera para reproducirlo con sonido.</p>
       </div>
-      <div class="strip">
-        <figure data-reveal><div class="frame"><img src="img/edificio.jpg" alt="Edificio con terraza en Santiago visto desde el aire, entre nubes, con la cordillera al atardecer." loading="lazy" width="900" height="1592"></div><figcaption>Propiedades, desde afuera</figcaption></figure>
-        <figure data-reveal><div class="frame"><img src="img/interior.jpg" alt="Living iluminado con luz dorada, terraza abierta y la cordillera al fondo." loading="lazy" width="900" height="1592"></div><figcaption>Propiedades, por dentro</figcaption></figure>
-        <figure data-reveal><div class="frame"><img src="img/barrio.jpg" alt="Calle de barrio de noche con un almacén abierto, guirnaldas de luces y vecinos comprando." loading="lazy" width="900" height="1592"></div><figcaption>Comercio de barrio</figcaption></figure>
-        <figure data-reveal><div class="frame"><img src="img/marca.jpg" alt="Santiago de noche desde el aire, con las luces de la ciudad formando G&amp;G." loading="lazy" width="900" height="1592"></div><figcaption>Tu marca</figcaption></figure>
-      </div>
-      <p class="note">Escenas de demostración creadas por Studio G&amp;G con negocios ficticios.</p>
+      <figure class="reel" id="muestra-propiedades" data-reveal>
+        <div class="frame"><video controls playsinline preload="none" poster="video/propiedades.jpg" src="video/propiedades.mp4" aria-label="Muestra de recorrido virtual de una propiedad"></video></div>
+        <figcaption><strong>Propiedades</strong><span>Recorrido virtual hecho con fotos reales de una propiedad.</span><a href="propiedades/">Abrir esta muestra sola</a></figcaption>
+      </figure>
+      <figure class="reel" id="muestra-emprendedores" data-reveal>
+        <div class="frame"><video controls playsinline preload="none" poster="video/emprendedores.jpg" src="video/emprendedores.mp4" aria-label="Muestra de reel para emprendedores"></video></div>
+        <figcaption><strong>Emprendedores</strong><span>Reel de producto con marca de ejemplo. Aquí iría la tuya.</span><a href="emprendedores/">Abrir esta muestra sola</a></figcaption>
+      </figure>
     </div>
   </section>
   <!--/IMG-->
@@ -551,6 +576,10 @@ footer a:hover{color:var(--red)}
   var rt; window.addEventListener('resize',function(){clearTimeout(rt); rt=setTimeout(function(){layout(); update();},150);});
   window.addEventListener('load',function(){layout(); update();});
 })();
+</script>
+
+<script>
+(function(){var v=document.querySelectorAll('.reel video');v.forEach(function(a){a.addEventListener('play',function(){v.forEach(function(b){if(b!==a)b.pause()})})})})();
 </script>
 </body>
 </html>
